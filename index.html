@@ -122,6 +122,33 @@
       <circle cx="10" cy="15" r="2" fill="#C9A24D"/><circle cx="290" cy="15" r="2" fill="#C9A24D"/>
     </symbol>
 
+    <symbol id="couple" viewBox="28 8 90 130">
+  <!-- veil -->
+  <path d="M71 19 Q90 28 97 62 Q101 96 113 128 Q95 124 87 98 Q80 66 70 30Z" fill="#fff" fill-opacity=".75" stroke="url(#gGold)" stroke-width=".8"/>
+  <!-- bride gown -->
+  <path d="M64 56 Q70 59 76 56 Q84 88 114 131 Q104 137 84 136 Q66 137 54 134 Q58 98 64 56Z" fill="#fff" stroke="url(#gGold)" stroke-width="1"/>
+  <path d="M70 60 Q72 96 74 135 M66 70 Q62 100 60 134 M75 68 Q86 100 98 135" fill="none" stroke="#C9A24D" stroke-width=".5" opacity=".6"/>
+  <!-- bodice -->
+  <path d="M63 37 Q69 33 75 37 L76 56 Q70 59 64 56Z" fill="#fff" stroke="url(#gGold)" stroke-width="1"/>
+  <!-- bride neck/head -->
+  <path d="M67 31 h4 v7 h-4z" fill="#4A0A12"/>
+  <ellipse cx="69" cy="25" rx="6.8" ry="7.8" fill="#4A0A12" transform="rotate(-12 69 25)"/>
+  <circle cx="74.5" cy="19.5" r="3.6" fill="#4A0A12"/>
+  <circle cx="72" cy="17.5" r="1.4" fill="#C9A24D"/>
+  <!-- groom -->
+  <path d="M41 30 h5 v7 h-5z" fill="#4A0A12"/>
+  <ellipse cx="43.5" cy="22" rx="7.4" ry="8.4" fill="#4A0A12"/>
+  <path d="M33 39 Q43 33 54 39 Q58 62 55 94 L53 133 H46 L44.5 100 L43 133 H36 L34 94 Q30 62 33 39Z" fill="#4A0A12"/>
+  <path d="M40 37 L43.5 52 L47 37Z" fill="#fff"/>
+  <path d="M41.5 38.5 L43.5 40 L45.5 38.5 L45.5 41.5 L43.5 40 L41.5 41.5Z" fill="#C9A24D"/>
+  <path d="M51 44 Q60 55 66 58" fill="none" stroke="#4A0A12" stroke-width="5" stroke-linecap="round"/>
+  <path d="M65.5 40 Q63 50 64 61" fill="none" stroke="#4A0A12" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- bouquet -->
+  <path d="M63 66 l-3 10 M65 66 l1 10" stroke="#3F5E34" stroke-width="1.2"/>
+  <circle cx="61" cy="64" r="3.3" fill="#8E1424"/><circle cx="66.5" cy="63" r="3.3" fill="#A51F31"/><circle cx="64" cy="59.5" r="3.3" fill="#6E0A17"/>
+  <ellipse cx="58" cy="67" rx="3" ry="1.4" fill="#3F5E34" transform="rotate(30 58 67)"/>
+ </symbol>
+
     <pattern id="lace" width="22" height="22" patternUnits="userSpaceOnUse">
       <g fill="none" stroke="#C9A24D" stroke-width=".6" opacity=".55">
         <circle cx="11" cy="11" r="4"/>
@@ -153,8 +180,10 @@
         </svg>
 
         <div class="envelope__card" aria-hidden="true">
+          <svg class="envelope__card-couple"><use href="#couple"/></svg>
           <span class="envelope__card-names">أحمد <svg class="heart"><use href="#heart"/></svg> إيمان</span>
           <span class="envelope__card-date">٢٤ · ١٢ · ٢٠٢٦</span>
+          <svg class="envelope__card-heart"><use href="#heart"/></svg>
         </div>
 
         <svg class="envelope__front" viewBox="0 0 340 240" aria-hidden="true">
@@ -259,8 +288,36 @@
       </div>
     </section>
 
+    <!-- ===== Programme / timeline ===== -->
+    <section class="section section--alt" id="program" aria-labelledby="program-title">
+      <div class="program">
+        <svg class="program__couple reveal" role="img" aria-label="العروسان"><use href="#couple"/></svg>
+        <h2 class="section__title reveal" id="program-title">برنامج اليوم</h2>
+        <p class="program__sub reveal">ما خططناه لكم</p>
+        <svg class="divider divider--sm reveal" aria-hidden="true"><use href="#divider"/></svg>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <span class="timeline__time">٨:٠٠ مساءً</span>
+            <h3 class="timeline__title">العشاء والحفل</h3>
+            <p class="timeline__desc">نبدأ ليلتنا بعشاء مميز واحتفال بصحبتكم.</p>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__time">١١:٠٠ مساءً</span>
+            <h3 class="timeline__title">الجرتق</h3>
+            <p class="timeline__desc">مراسم الجرتق التقليدية.</p>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__time">١٢:٠٠ منتصف الليل</span>
+            <h3 class="timeline__title">ختام الحفل</h3>
+            <p class="timeline__desc">نختم الليلة بالتهاني والدعوات الطيبة.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ===== 4. Venue ===== -->
-    <section class="section section--alt" id="venue" aria-labelledby="venue-title">
+    <section class="section" id="venue" aria-labelledby="venue-title">
       <div class="venue reveal">
         <span class="venue__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>
@@ -278,7 +335,7 @@
     </section>
 
     <!-- ===== 5. Notes ===== -->
-    <section class="section" id="notes" aria-label="ملاحظات">
+    <section class="section section--alt" id="notes" aria-label="ملاحظات">
       <div class="notes reveal">
         <span class="badge">
           <svg aria-hidden="true"><use href="#heart"/></svg>
@@ -292,7 +349,7 @@
     </section>
 
     <!-- ===== 6. RSVP (hidden automatically if no number is set in script.js) ===== -->
-    <section class="section section--alt" id="rsvp" aria-labelledby="rsvp-title" hidden>
+    <section class="section" id="rsvp" aria-labelledby="rsvp-title" hidden>
       <div class="rsvp reveal">
         <h2 class="section__title" id="rsvp-title">تأكيد الحضور</h2>
         <svg class="divider divider--sm" aria-hidden="true"><use href="#divider"/></svg>
