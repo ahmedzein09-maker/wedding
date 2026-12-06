@@ -195,7 +195,7 @@ main:focus { outline: none; }
 /* Artwork: full-bleed on phones, a faded panel on wide screens */
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: 0;
-  background: url("assets/hero.jpg?v=4") center bottom / cover no-repeat;
+  background: url("assets/hero.jpg?v=5") center bottom / cover no-repeat;
 }
 @media (min-aspect-ratio: 3/4) {
   .hero::before {
