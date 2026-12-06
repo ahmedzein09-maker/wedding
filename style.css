@@ -135,7 +135,7 @@ main:focus { outline: none; }
 .envelope__card-date { font-family: var(--f-serif); color: var(--gold-dark); font-size: calc(var(--w) * .045); line-height: 1.5; }
 .envelope__card-couple { width: auto; height: calc(var(--w) * .3); display: block; }
 .envelope__card-names { margin-top: -2px; }
-.envelope__card-en { font-family: "Great Vibes", cursive; color: var(--gold-dark); font-size: calc(var(--w) * .055); line-height: 1.1; margin-top: -4px; }
+.envelope__card-en { font-family: "Alex Brush", cursive; color: var(--gold-dark); font-size: calc(var(--w) * .055); line-height: 1.1; margin-top: -4px; }
 .envelope__card-heart { width: calc(var(--w) * .055); height: calc(var(--w) * .05); fill: #B3202F; margin-top: 3px; animation: beat 2.4s ease-in-out infinite; }
 
 .envelope__flap {
@@ -269,17 +269,22 @@ main:focus { outline: none; }
   font-size: 1.75rem; color: var(--wine-800); text-align: center; line-height: 1.5;
 }
 
+/* Date card: full-screen floral frame. Top and bottom artwork keep their shape;
+   the plain embossed middle stretches to fill the screen. */
+#date { padding: 0; background: var(--ivory); }
 .frame {
+  --fw: min(100vw, 480px);
   position: relative;
-  max-width: 440px; margin: 0 auto;
-  aspect-ratio: 408 / 722;
+  width: var(--fw); margin: 0 auto;
+  min-height: 100vh; min-height: 100svh;
   display: flex; flex-direction: column; justify-content: center;
-  /* clear the flowers at the top and bottom of the artwork */
-  padding: 38% 10% 36%;
-  background: url("assets/frame.jpg?v=1") center / 100% 100% no-repeat;
-  border-radius: 4px;
-  box-shadow: 0 18px 40px -18px rgba(107,15,26,.45);
+  padding: calc(var(--fw) * .42) calc(var(--fw) * .11) calc(var(--fw) * .40);
+  background:
+    url("assets/frame-top.webp?v=1") top center / 100% auto no-repeat,
+    url("assets/frame-bottom.webp?v=1") bottom center / 100% auto no-repeat,
+    url("assets/frame.jpg?v=2") center / 100% 100% no-repeat;
 }
+@media (min-width: 481px) { .frame { box-shadow: 0 18px 40px -18px rgba(107,15,26,.45); } #date { padding: 40px 0; } }
 
 /* ---------- Date card ---------- */
 .date-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -449,7 +454,7 @@ main:focus { outline: none; }
 
 /* ---------- English typography ---------- */
 html[lang="en"] {
-  --f-script: "Great Vibes", "Aref Ruqaa", cursive;
+  --f-script: "Alex Brush", "Aref Ruqaa", cursive;
   --f-serif: "Cormorant Garamond", "Amiri", Georgia, serif;
 }
 html[lang="en"] .names { font-weight: 400; line-height: 1.3; }
