@@ -28,7 +28,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -172,9 +172,9 @@
   <!-- ===== 1. Intro: envelope ===== -->
   <div class="intro" id="intro">
     <div class="intro__inner">
-      <p class="intro__kicker">دعوة زفاف</p>
+      <p class="intro__kicker">دعوة زفاف<span class="intro__kicker-en" lang="en" dir="ltr">Wedding Invitation</span></p>
 
-      <button class="envelope" id="envelope" type="button" aria-label="اضغط لفتح الدعوة">
+      <button class="envelope" id="envelope" type="button" aria-label="اضغط لفتح الدعوة — Tap to open the invitation">
         <svg class="envelope__back" viewBox="0 0 340 240" aria-hidden="true">
           <rect width="340" height="240" rx="10" fill="url(#gEnvBack)"/>
         </svg>
@@ -182,6 +182,7 @@
         <div class="envelope__card" aria-hidden="true">
           <svg class="envelope__card-couple"><use href="#couple"/></svg>
           <span class="envelope__card-names">أحمد <svg class="heart"><use href="#heart"/></svg> إيمان</span>
+          <span class="envelope__card-en" lang="en" dir="ltr">Ahmed &amp; Eman</span>
           <span class="envelope__card-date">٢٤ · ١٢ · ٢٠٢٦</span>
           <svg class="envelope__card-heart"><use href="#heart"/></svg>
         </div>
@@ -207,7 +208,15 @@
         </span>
       </button>
 
-      <p class="intro__hint">اضغط لفتح الدعوة</p>
+      <p class="intro__hint">اضغط لفتح الدعوة<span lang="en" dir="ltr">Tap to open the invitation</span></p>
+
+      <div class="lang-pick" id="lang-pick" role="group" aria-label="اختر اللغة — Choose your language" hidden>
+        <p class="lang-pick__title">اختر اللغة <span aria-hidden="true">·</span> <span lang="en" dir="ltr">Choose your language</span></p>
+        <div class="lang-pick__btns">
+          <button class="btn btn--gold" type="button" data-lang="ar" lang="ar">العربية</button>
+          <button class="btn btn--gold" type="button" data-lang="en" lang="en">English</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -218,14 +227,14 @@
       <canvas class="petals" id="petals" aria-hidden="true"></canvas>
 
       <div class="hero__content">
-        <p class="hero__opening reveal">بكل الحب والفرح ..<br>ندعوكم لحضور حفل زفافنا</p>
+        <p class="hero__opening reveal" data-i18n="opening">بكل الحب والفرح ..<br>ندعوكم لحضور حفل زفافنا</p>
         <h1 class="names reveal">
-          <span class="names__one">أحمد</span>
-          <svg class="names__heart" aria-label="و"><use href="#heart"/></svg>
-          <span class="names__two">إيمان</span>
+          <span class="names__one" data-i18n="groom">أحمد</span>
+          <svg class="names__heart" aria-label="و" data-i18n-label="and"><use href="#heart"/></svg>
+          <span class="names__two" data-i18n="bride">إيمان</span>
         </h1>
         <svg class="divider reveal" aria-hidden="true"><use href="#divider"/></svg>
-        <p class="hero__date reveal">الخميس ٢٤ ديسمبر ٢٠٢٦</p>
+        <p class="hero__date reveal" data-i18n="heroDate">الخميس ٢٤ ديسمبر ٢٠٢٦</p>
       </div>
 
     </section>
@@ -236,26 +245,26 @@
         <svg class="corner corner--top" aria-hidden="true"><use href="#roseCluster"/></svg>
         <svg class="corner corner--bottom" aria-hidden="true"><use href="#roseCluster"/></svg>
 
-        <h2 class="section__title" id="date-title">موعد الحفل</h2>
+        <h2 class="section__title" id="date-title" data-i18n="dateTitle">موعد الحفل</h2>
         <svg class="divider divider--sm" aria-hidden="true"><use href="#divider"/></svg>
 
         <div class="date-card">
-          <span class="date-card__month">ديسمبر</span>
+          <span class="date-card__month" data-i18n="month">ديسمبر</span>
           <div class="date-card__row">
-            <span class="date-card__side">الخميس</span>
-            <span class="date-card__day">٢٤</span>
-            <span class="date-card__side">٢٠٢٦</span>
+            <span class="date-card__side" data-i18n="weekday">الخميس</span>
+            <span class="date-card__day" data-i18n="day">٢٤</span>
+            <span class="date-card__side" data-i18n="year">٢٠٢٦</span>
           </div>
-          <span class="date-card__time">
+          <span class="date-card__time" data-i18n="time">
             من الساعة ٨:٠٠ مساءً<br>حتى ١٢:٠٠ منتصف الليل
           </span>
         </div>
 
         <div class="countdown" id="countdown" role="timer" aria-live="off">
-          <div class="countdown__box"><span class="countdown__num" data-unit="d">٠٠</span><span class="countdown__label">أيام</span></div>
-          <div class="countdown__box"><span class="countdown__num" data-unit="h">٠٠</span><span class="countdown__label">ساعات</span></div>
-          <div class="countdown__box"><span class="countdown__num" data-unit="m">٠٠</span><span class="countdown__label">دقائق</span></div>
-          <div class="countdown__box"><span class="countdown__num" data-unit="s">٠٠</span><span class="countdown__label">ثواني</span></div>
+          <div class="countdown__box"><span class="countdown__num" data-unit="d">٠٠</span><span class="countdown__label" data-i18n="days">أيام</span></div>
+          <div class="countdown__box"><span class="countdown__num" data-unit="h">٠٠</span><span class="countdown__label" data-i18n="hours">ساعات</span></div>
+          <div class="countdown__box"><span class="countdown__num" data-unit="m">٠٠</span><span class="countdown__label" data-i18n="minutes">دقائق</span></div>
+          <div class="countdown__box"><span class="countdown__num" data-unit="s">٠٠</span><span class="countdown__label" data-i18n="seconds">ثواني</span></div>
         </div>
         <p class="countdown__done" id="countdown-done" hidden></p>
       </div>
@@ -264,26 +273,26 @@
     <!-- ===== Programme / timeline ===== -->
     <section class="section section--alt" id="program" aria-labelledby="program-title">
       <div class="program">
-        <svg class="program__couple reveal" role="img" aria-label="العروسان"><use href="#couple"/></svg>
-        <h2 class="section__title reveal" id="program-title">برنامج اليوم</h2>
-        <p class="program__sub reveal">ما خططناه لكم</p>
+        <svg class="program__couple reveal" role="img" aria-label="العروسان" data-i18n-label="couple"><use href="#couple"/></svg>
+        <h2 class="section__title reveal" id="program-title" data-i18n="programTitle">برنامج اليوم</h2>
+        <p class="program__sub reveal" data-i18n="programSub">ما خططناه لكم</p>
         <svg class="divider divider--sm reveal" aria-hidden="true"><use href="#divider"/></svg>
 
         <ol class="timeline">
           <li class="timeline__item reveal">
-            <span class="timeline__time">٨:٠٠ مساءً</span>
-            <h3 class="timeline__title">العشاء والحفل</h3>
-            <p class="timeline__desc">نبدأ ليلتنا بعشاء مميز واحتفال بصحبتكم.</p>
+            <span class="timeline__time" data-i18n="t1time">٨:٠٠ مساءً</span>
+            <h3 class="timeline__title" data-i18n="t1title">العشاء والحفل</h3>
+            <p class="timeline__desc" data-i18n="t1desc">نبدأ ليلتنا بعشاء مميز واحتفال بصحبتكم.</p>
           </li>
           <li class="timeline__item reveal">
-            <span class="timeline__time">١١:٠٠ مساءً</span>
-            <h3 class="timeline__title">الجرتق</h3>
-            <p class="timeline__desc">مراسم الجرتق التقليدية.</p>
+            <span class="timeline__time" data-i18n="t2time">١١:٠٠ مساءً</span>
+            <h3 class="timeline__title" data-i18n="t2title">الجرتق</h3>
+            <p class="timeline__desc" data-i18n="t2desc">مراسم الجرتق التقليدية.</p>
           </li>
           <li class="timeline__item reveal">
-            <span class="timeline__time">١٢:٠٠ منتصف الليل</span>
-            <h3 class="timeline__title">ختام الحفل</h3>
-            <p class="timeline__desc">نختم الليلة بالتهاني والدعوات الطيبة.</p>
+            <span class="timeline__time" data-i18n="t3time">١٢:٠٠ منتصف الليل</span>
+            <h3 class="timeline__title" data-i18n="t3title">ختام الحفل</h3>
+            <p class="timeline__desc" data-i18n="t3desc">نختم الليلة بالتهاني والدعوات الطيبة.</p>
           </li>
         </ol>
       </div>
@@ -295,41 +304,41 @@
         <span class="venue__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>
         </span>
-        <p class="venue__kicker">مكان الحفل</p>
-        <h2 class="venue__name" id="venue-title">قاعة صدف</h2>
-        <p class="venue__latin" lang="en" dir="ltr">Sadaf Hall</p>
+        <p class="venue__kicker" data-i18n="venueKicker">مكان الحفل</p>
+        <h2 class="venue__name" id="venue-title" data-i18n="venueName">قاعة صدف</h2>
+        <p class="venue__latin" data-i18n="venueAlt">Sadaf Hall</p>
         <svg class="divider divider--sm" aria-hidden="true"><use href="#divider"/></svg>
-        <p class="venue__area">مسقط، شاطئ السيب</p>
+        <p class="venue__area" data-i18n="venueArea">مسقط، شاطئ السيب</p>
         <a class="btn btn--wine" id="map-link" href="https://maps.app.goo.gl/p7Uh3ygD27CdVS5X9?g_st=ic" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          عرض الموقع على الخريطة
+          <span data-i18n="mapBtn">عرض الموقع على الخريطة</span>
         </a>
       </div>
     </section>
 
     <!-- ===== 5. Notes ===== -->
-    <section class="section section--alt" id="notes" aria-label="ملاحظات">
+    <section class="section section--alt" id="notes" aria-label="ملاحظات" data-i18n-label="notes">
       <div class="notes reveal">
         <span class="badge">
           <svg aria-hidden="true"><use href="#heart"/></svg>
-          ممنوع اصطحاب الأطفال
+          <span data-i18n="noKids">ممنوع اصطحاب الأطفال</span>
         </span>
-        <p class="notes__thanks">شاكرين لكم حسن تفهّمكم</p>
+        <p class="notes__thanks" data-i18n="thanks">شاكرين لكم حسن تفهّمكم</p>
 
         <svg class="rose-single" aria-hidden="true"><use href="#roseCluster"/></svg>
-        <p class="closing">وجودكم يكتمل به فرحتنا</p>
+        <p class="closing" data-i18n="closing">وجودكم يكتمل به فرحتنا</p>
       </div>
     </section>
 
     <!-- ===== 6. RSVP (hidden automatically if no number is set in script.js) ===== -->
     <section class="section" id="rsvp" aria-labelledby="rsvp-title" hidden>
       <div class="rsvp reveal">
-        <h2 class="section__title" id="rsvp-title">تأكيد الحضور</h2>
+        <h2 class="section__title" id="rsvp-title" data-i18n="rsvpTitle">تأكيد الحضور</h2>
         <svg class="divider divider--sm" aria-hidden="true"><use href="#divider"/></svg>
-        <p class="rsvp__text">يسعدنا تأكيد حضوركم</p>
+        <p class="rsvp__text" data-i18n="rsvpText">يسعدنا تأكيد حضوركم</p>
         <a class="btn btn--gold" id="rsvp-link" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8.2 18.7L4 19.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          تأكيد الحضور عبر واتساب
+          <span data-i18n="rsvpBtn">تأكيد الحضور عبر واتساب</span>
         </a>
       </div>
     </section>
@@ -338,10 +347,20 @@
     <footer class="footer">
       <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
       <p class="footer__dua reveal">بارك الله لكما وبارك عليكما<br>وجمع بينكما في خير</p>
-      <p class="footer__names">أحمد <svg class="heart"><use href="#heart"/></svg> إيمان</p>
-      <p class="footer__date">٢٤ · ١٢ · ٢٠٢٦</p>
+      <p class="footer__dua-en" lang="en" dir="ltr">May Allah bless you both, shower His blessings upon you, and unite you in goodness</p>
+      <p class="footer__names"><span data-i18n="groom">أحمد</span> <svg class="heart"><use href="#heart"/></svg> <span data-i18n="bride">إيمان</span></p>
+      <p class="footer__date" data-i18n="shortDate">٢٤ · ١٢ · ٢٠٢٦</p>
     </footer>
+
+    <!-- ===== 8. Closing artwork ===== -->
+    <figure class="finale">
+      <img src="assets/closing.jpg" width="900" height="1600" loading="lazy" decoding="async"
+           alt="We look forward to celebrating with you" lang="en">
+    </figure>
   </main>
+
+  <!-- ===== Language switch (shown after a language is chosen) ===== -->
+  <button class="lang-toggle" id="lang-toggle" type="button" hidden>English</button>
 
   <!-- ===== Music ===== -->
   <button class="music" id="music-btn" type="button" aria-label="إيقاف الموسيقى" aria-pressed="true" hidden>

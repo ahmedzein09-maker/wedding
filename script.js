@@ -11,7 +11,10 @@ const CONFIG = {
   // WhatsApp RSVP number in international format, digits only, no "+" or spaces.
   // Example: '96891234567'. Leave empty ('') to hide the RSVP section.
   whatsappNumber: '971566109021',
-  rsvpMessage: 'سأحضر حفل زفاف أحمد وإيمان بإذن الله',
+  rsvpMessage: {
+    ar: 'سأحضر حفل زفاف أحمد وإيمان بإذن الله',
+    en: "I'll be attending Ahmed & Eman's wedding, God willing",
+  },
 
   // Background music (YouTube IFrame API, never downloaded)
   youtubeId: 'CsZiPWPwgv0',
@@ -26,21 +29,95 @@ const CONFIG = {
   const $ = (s, r = document) => r.querySelector(s);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-  const toArabic = (n, pad = 2) => String(n).padStart(pad, '0').replace(/\d/g, d => AR_DIGITS[d]);
+  const fmt = (n, pad = 2) => {
+    const v = String(n).padStart(pad, '0');
+    return lang === 'ar' ? v.replace(/\d/g, d => AR_DIGITS[d]) : v;
+  };
+
+  /* ---------------- Languages ---------------- */
+  // Arabic text is read from the page itself; English lives here.
+  const EN = {
+    opening: 'With love and joy,<br>we invite you to celebrate our wedding',
+    groom: 'Ahmed', bride: 'Eman', and: 'and', couple: 'The bride and groom',
+    heroDate: 'Thursday, 24 December 2026',
+    dateTitle: 'The Celebration', month: 'December', weekday: 'Thursday', day: '24', year: '2026',
+    time: 'From 8:00 PM<br>until midnight',
+    days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds',
+    programTitle: 'Programme of the Day', programSub: 'What we have planned for you',
+    t1time: '8:00 PM', t1title: 'Dinner &amp; Celebration', t1desc: 'We begin our evening with a special dinner and celebration in your company.',
+    t2time: '11:00 PM', t2title: 'Jirtig', t2desc: 'The traditional Sudanese Jirtig ceremony.',
+    t3time: '12:00 Midnight', t3title: 'Farewell', t3desc: 'We close the night with congratulations and warm wishes.',
+    venueKicker: 'Venue', venueName: 'Sadaf Hall', venueAlt: 'قاعة صدف', venueArea: 'Seeb Beach, Muscat',
+    mapBtn: 'View location on the map',
+    notes: 'Notes', noKids: 'Kindly, no children', thanks: 'Thank you for your understanding',
+    closing: 'Your presence completes our joy',
+    rsvpTitle: 'RSVP', rsvpText: 'We would be delighted if you could confirm your attendance', rsvpBtn: 'Confirm via WhatsApp',
+    shortDate: '24 · 12 · 2026',
+  };
+  const UI = {
+    ar: { title: 'دعوة زفاف أحمد وإيمان', started: 'بدأ الحفل .. حيّاكم الله', ended: 'تمّ الحفل بحمد الله .. شكراً لمشاركتكم فرحتنا',
+          musicOn: 'إيقاف الموسيقى', musicOff: 'تشغيل الموسيقى', toggle: 'English' },
+    en: { title: "Ahmed & Eman's Wedding Invitation", started: 'The celebration has begun, welcome!', ended: 'Thank you for sharing our joy',
+          musicOn: 'Pause music', musicOff: 'Play music', toggle: 'العربية' },
+  };
+  const AR = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => { AR[el.dataset.i18n] = el.innerHTML; });
+  document.querySelectorAll('[data-i18n-label]').forEach(el => { AR[el.dataset.i18nLabel] = el.getAttribute('aria-label'); });
+
+  let lang = 'ar';
+  const t = key => UI[lang][key];
+  function setLang(next) {
+    lang = next === 'en' ? 'en' : 'ar';
+    const dict = lang === 'en' ? EN : AR;
+    const root = document.documentElement;
+    root.lang = lang;
+    root.dir = lang === 'en' ? 'ltr' : 'rtl';
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = dict[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', dict[el.dataset.i18nLabel]));
+    const toggle = $('#lang-toggle');
+    toggle.textContent = t('toggle');
+    toggle.lang = lang === 'en' ? 'ar' : 'en';
+    const num = String(CONFIG.whatsappNumber || '').replace(/\D/g, '');
+    if (num) $('#rsvp-link').href = `https://wa.me/${num}?text=${encodeURIComponent(CONFIG.rsvpMessage[lang])}`;
+    if (typeof tick === 'function') tick();
+    Music.relabel();
+    try { localStorage.setItem('lang', lang); } catch (_) {}
+  }
 
   /* ---------------- Intro / envelope ---------------- */
   const intro = $('#intro');
   const envelope = $('#envelope');
   document.body.classList.add('is-locked');
 
-  let opened = false;
+  const langPick = $('#lang-pick');
+  let opened = false, chosen = false;
   function openInvitation() {
     if (opened) return;
     opened = true;
     Music.start();                         // must run inside the tap handler (autoplay rules)
     intro.classList.add('is-opening');
-    const fadeAt = reduceMotion ? 50 : 2500;
+    // Once the card is out, ask which language to show.
     setTimeout(() => {
+      langPick.hidden = false;
+      const prev = (() => { try { return localStorage.getItem('lang'); } catch (_) { return null; } })();
+      langPick.querySelector(`[data-lang="${prev === 'en' ? 'en' : 'ar'}"]`).focus({ preventScroll: true });
+    }, reduceMotion ? 50 : 2100);
+  }
+  envelope.addEventListener('click', openInvitation);
+  langPick.addEventListener('click', e => {
+    const b = e.target.closest('[data-lang]');
+    if (b) chooseLanguage(b.dataset.lang);
+  });
+  $('#lang-toggle').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+
+  function chooseLanguage(choice) {
+    if (chosen) return;
+    chosen = true;
+    setLang(choice);
+    const fadeAt = reduceMotion ? 50 : 300;
+    setTimeout(() => {
+      $('#lang-toggle').hidden = false;
       intro.classList.add('is-gone');
       document.body.classList.remove('is-locked');
       window.scrollTo(0, 0);
@@ -50,7 +127,6 @@ const CONFIG = {
     }, fadeAt);
     setTimeout(() => intro.remove(), fadeAt + 1000);
   }
-  envelope.addEventListener('click', openInvitation);
 
   /* ---------------- Scroll reveal ---------------- */
   const reveals = [...document.querySelectorAll('.reveal')];
@@ -81,25 +157,21 @@ const CONFIG = {
     if (diff <= 0) {
       cd.hidden = true;
       cdDone.hidden = false;
-      cdDone.textContent = now < end ? 'بدأ الحفل .. حيّاكم الله' : 'تمّ الحفل بحمد الله .. شكراً لمشاركتكم فرحتنا';
+      cdDone.textContent = now < end ? t('started') : t('ended');
       clearInterval(cdTimer);
       return;
     }
     const s = Math.floor(diff / 1000);
-    units.d.textContent = toArabic(Math.floor(s / 86400));
-    units.h.textContent = toArabic(Math.floor((s % 86400) / 3600));
-    units.m.textContent = toArabic(Math.floor((s % 3600) / 60));
-    units.s.textContent = toArabic(s % 60);
+    units.d.textContent = fmt(Math.floor(s / 86400));
+    units.h.textContent = fmt(Math.floor((s % 86400) / 3600));
+    units.m.textContent = fmt(Math.floor((s % 3600) / 60));
+    units.s.textContent = fmt(s % 60);
   }
   tick();
   cdTimer = setInterval(tick, 1000);
 
   /* ---------------- RSVP ---------------- */
-  const num = String(CONFIG.whatsappNumber || '').replace(/\D/g, '');
-  if (num) {
-    $('#rsvp-link').href = `https://wa.me/${num}?text=${encodeURIComponent(CONFIG.rsvpMessage)}`;
-    $('#rsvp').hidden = false;
-  }
+  if (String(CONFIG.whatsappNumber || '').replace(/\D/g, '')) $('#rsvp').hidden = false;
 
   /* ---------------- Falling rose petals (canvas) ---------------- */
   const Petals = (() => {
@@ -196,7 +268,7 @@ const CONFIG = {
       btn.hidden = false;
       btn.classList.toggle('is-off', !isPlaying);
       btn.setAttribute('aria-pressed', String(isPlaying));
-      btn.setAttribute('aria-label', isPlaying ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى');
+      btn.setAttribute('aria-label', isPlaying ? t('musicOn') : t('musicOff'));
     }
     function hideUI() { btn.hidden = true; playing = false; }
 
@@ -272,6 +344,7 @@ const CONFIG = {
     loadYT();
 
     return {
+      relabel() { if (!btn.hidden) setUI(playing); },
       start() {
         wantPlay = true;
         if (!ytFailed && ytReady) playYT();
