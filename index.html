@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -281,8 +281,13 @@
         <ol class="timeline">
           <li class="timeline__item reveal">
             <span class="timeline__time" data-i18n="t1time">٨:٠٠ مساءً</span>
-            <h3 class="timeline__title" data-i18n="t1title">العشاء والحفل</h3>
-            <p class="timeline__desc" data-i18n="t1desc">نبدأ ليلتنا بعشاء مميز واحتفال بصحبتكم.</p>
+            <h3 class="timeline__title" data-i18n="t1title">بداية الحفل</h3>
+            <p class="timeline__desc" data-i18n="t1desc">نبدأ ليلتنا بالاحتفال بصحبتكم.</p>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__time" data-i18n="t4time">٩:٠٠ مساءً</span>
+            <h3 class="timeline__title" data-i18n="t4title">العشاء</h3>
+            <p class="timeline__desc" data-i18n="t4desc">نجتمع حول مائدة العشاء.</p>
           </li>
           <li class="timeline__item reveal">
             <span class="timeline__time" data-i18n="t2time">١١:٠٠ مساءً</span>
@@ -343,20 +348,16 @@
       </div>
     </section>
 
-    <!-- ===== 7. Footer ===== -->
-    <footer class="footer">
-      <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
-      <p class="footer__dua reveal">بارك الله لكما وبارك عليكما<br>وجمع بينكما في خير</p>
-      <p class="footer__dua-en" lang="en" dir="ltr">May Allah bless you both, shower His blessings upon you, and unite you in goodness</p>
-      <p class="footer__names"><span data-i18n="groom">أحمد</span> <svg class="heart"><use href="#heart"/></svg> <span data-i18n="bride">إيمان</span></p>
-      <p class="footer__date" data-i18n="shortDate">٢٤ · ١٢ · ٢٠٢٦</p>
+    <!-- ===== 7. Closing artwork with blessing ===== -->
+    <footer class="finale">
+      <img class="finale__img" src="assets/closing.jpg" width="900" height="1600" decoding="async" alt="">
+      <div class="finale__text">
+        <p class="footer__dua" lang="ar" dir="rtl">بارك الله لكما وبارك عليكما<br>وجمع بينكما في خير</p>
+        <p class="footer__dua-en" lang="en" dir="ltr">May Allah bless you both, shower His blessings upon you, and unite you in goodness</p>
+        <p class="footer__names"><span data-i18n="groom">أحمد</span> <svg class="heart"><use href="#heart"/></svg> <span data-i18n="bride">إيمان</span></p>
+        <p class="footer__date" data-i18n="shortDate">٢٤ · ١٢ · ٢٠٢٦</p>
+      </div>
     </footer>
-
-    <!-- ===== 8. Closing artwork ===== -->
-    <figure class="finale">
-      <img src="assets/closing.jpg" width="900" height="1600" loading="lazy" decoding="async"
-           alt="We look forward to celebrating with you" lang="en">
-    </figure>
   </main>
 
   <!-- ===== Language switch (shown after a language is chosen) ===== -->
@@ -369,6 +370,6 @@
   </button>
   <div class="yt-holder" aria-hidden="true"><div id="yt-player"></div></div>
 
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>
