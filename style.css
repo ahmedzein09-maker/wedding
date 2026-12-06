@@ -133,7 +133,7 @@ main:focus { outline: none; }
 .envelope__card-names { font-family: var(--f-script); color: var(--wine-800); font-size: calc(var(--w) * .085); line-height: 1.4; }
 .envelope__card-names .heart { color: var(--gold); }
 .envelope__card-date { font-family: var(--f-serif); color: var(--gold-dark); font-size: calc(var(--w) * .045); line-height: 1.5; }
-.envelope__card-couple { width: calc(var(--w) * .2); height: calc(var(--w) * .29); }
+.envelope__card-couple { width: auto; height: calc(var(--w) * .3); display: block; }
 .envelope__card-names { margin-top: -2px; }
 .envelope__card-en { font-family: "Great Vibes", cursive; color: var(--gold-dark); font-size: calc(var(--w) * .055); line-height: 1.1; margin-top: -4px; }
 .envelope__card-heart { width: calc(var(--w) * .055); height: calc(var(--w) * .05); fill: #B3202F; margin-top: 3px; animation: beat 2.4s ease-in-out infinite; }
@@ -321,7 +321,7 @@ main:focus { outline: none; }
 
 /* ---------- Programme / timeline ---------- */
 .program { max-width: 440px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.program__couple { width: 96px; height: 139px; margin-bottom: 10px; filter: drop-shadow(0 6px 10px rgba(107,15,26,.18)); }
+.program__couple { width: auto; height: 160px; margin-bottom: 10px; display: block; }
 .program__sub { color: var(--ink); opacity: .6; font-size: .95rem; margin-top: -2px; }
 .timeline { list-style: none; margin: 6px 0 0; padding: 0; width: 100%; }
 .timeline__item { position: relative; padding: 0 0 54px; display: flex; flex-direction: column; align-items: center; }

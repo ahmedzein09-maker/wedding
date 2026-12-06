@@ -64,6 +64,7 @@ const CONFIG = {
   const AR = {};
   document.querySelectorAll('[data-i18n]').forEach(el => { AR[el.dataset.i18n] = el.innerHTML; });
   document.querySelectorAll('[data-i18n-label]').forEach(el => { AR[el.dataset.i18nLabel] = el.getAttribute('aria-label'); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => { AR[el.dataset.i18nAlt] = el.alt; });
 
   let lang = 'ar';
   const t = key => UI[lang][key];
@@ -76,6 +77,7 @@ const CONFIG = {
     document.title = t('title');
     document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = dict[el.dataset.i18n]; });
     document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', dict[el.dataset.i18nLabel]));
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = dict[el.dataset.i18nAlt]; });
     const toggle = $('#lang-toggle');
     toggle.textContent = t('toggle');
     toggle.lang = lang === 'en' ? 'ar' : 'en';
