@@ -10,7 +10,7 @@ const CONFIG = {
 
   // WhatsApp RSVP number in international format, digits only, no "+" or spaces.
   // Example: '96891234567'. Leave empty ('') to hide the RSVP section.
-  whatsappNumber: '971566109021',
+  whatsappNumber: '96897873776',
   rsvpMessage: {
     ar: 'سأحضر حفل زفاف أحمد وإيمان بإذن الله',
     en: "I'll be attending Ahmed & Eman's wedding, God willing",
